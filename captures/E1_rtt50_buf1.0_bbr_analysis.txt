@@ -1,0 +1,14 @@
+{
+  "capture": "captures/E1_rtt50_buf1.0_bbr.pcapng",
+  "data_stream": 1,
+  "sender": "10.0.1.10",
+  "data_segments": 12183,
+  "acks": 6348,
+  "retransmissions": 173,
+  "fast_retransmissions": 8,
+  "duplicate_acks": 618,
+  "first_retransmission_s": 0.43399800000000005,
+  "payload_MB": 17.64,
+  "rtt_min_ms": 50.06,
+  "rtt_max_ms": 305.31
+}

@@ -1,0 +1,31 @@
+----- routing table of h1 -----
+default via 10.0.1.1 dev h1-eth0 
+10.0.1.0/24 dev h1-eth0 proto kernel scope link src 10.0.1.10
+----- routing table of r1 -----
+10.0.1.0/24 dev r1-eth0 proto kernel scope link src 10.0.1.1 
+10.0.2.0/24 dev r1-eth1 proto kernel scope link src 10.0.2.1 
+10.0.3.0/24 via 10.0.2.2 dev r1-eth1
+----- routing table of r2 -----
+10.0.1.0/24 via 10.0.2.1 dev r2-eth1 
+10.0.2.0/24 dev r2-eth1 proto kernel scope link src 10.0.2.2 
+10.0.3.0/24 dev r2-eth0 proto kernel scope link src 10.0.3.1
+----- routing table of h3 -----
+default via 10.0.3.1 dev h3-eth0 
+10.0.3.0/24 dev h3-eth0 proto kernel scope link src 10.0.3.10
+----- ping h1 -> h3 (RTT should be about the netem delay) -----
+PING 10.0.3.10 (10.0.3.10) 56(84) bytes of data.
+64 bytes from 10.0.3.10: icmp_seq=1 ttl=62 time=124 ms
+64 bytes from 10.0.3.10: icmp_seq=2 ttl=62 time=56.9 ms
+64 bytes from 10.0.3.10: icmp_seq=3 ttl=62 time=57.0 ms
+
+--- 10.0.3.10 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 615ms
+rtt min/avg/max/mdev = 56.918/79.462/124.426/31.793 ms
+----- traceroute h1 -> h3 -----
+traceroute to 10.0.3.10 (10.0.3.10), 30 hops max, 60 byte packets
+ 1  10.0.1.1  0.044 ms
+ 2  10.0.2.2  57.290 ms
+ 3  10.0.3.10  57.346 ms
+----- bottleneck qdisc on r1-eth1 -----
+qdisc netem 1: root refcnt 3 limit 10000 delay 50ms
+qdisc tbf 10: parent 1:1 rate 10Mbit burst 10000b lat 42ms

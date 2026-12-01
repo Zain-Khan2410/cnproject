@@ -1,0 +1,46 @@
+{
+  "t_start": 1796150082.212965,
+  "t_end": 1796150097.5866332,
+  "duration": 15,
+  "flows": [
+    {
+      "name": "flow1",
+      "src": "h1",
+      "dst": "h3",
+      "port": 5201,
+      "cc": "reno"
+    }
+  ],
+  "complete": true,
+  "results": {
+    "flows": [
+      {
+        "throughput_bps": 7797621.27110632,
+        "sender_bps": 8597547.12807924,
+        "retransmits": 103,
+        "bytes_received": 14680064,
+        "cc_reported": "reno",
+        "error": null,
+        "name": "flow1",
+        "src": "h1",
+        "dst": "h3",
+        "port": 5201,
+        "cc": "reno"
+      }
+    ],
+    "jain": 1.0,
+    "pcap": "/home/muhammad-zamin/Downloads/cnproject/results/E1/rtt50_buf1.0_reno_run1/capture.pcapng"
+  },
+  "exp": "E1",
+  "condition": "rtt50_buf1.0_reno",
+  "run": 1,
+  "algos": [
+    "reno"
+  ],
+  "pair": null,
+  "rtt_ms": 50,
+  "buf_mult": 1.0,
+  "buffer_bytes": 62500,
+  "bdp_bytes": 62500.0,
+  "rate_mbit": 10
+}

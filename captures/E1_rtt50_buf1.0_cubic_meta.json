@@ -1,0 +1,46 @@
+{
+  "t_start": 1796150144.17949,
+  "t_end": 1796150159.5976243,
+  "duration": 15,
+  "flows": [
+    {
+      "name": "flow1",
+      "src": "h1",
+      "dst": "h3",
+      "port": 5201,
+      "cc": "cubic"
+    }
+  ],
+  "complete": true,
+  "results": {
+    "flows": [
+      {
+        "throughput_bps": 7865445.350333642,
+        "sender_bps": 8108148.26971581,
+        "retransmits": 62,
+        "bytes_received": 14811136,
+        "cc_reported": "cubic",
+        "error": null,
+        "name": "flow1",
+        "src": "h1",
+        "dst": "h3",
+        "port": 5201,
+        "cc": "cubic"
+      }
+    ],
+    "jain": 1.0,
+    "pcap": "/home/muhammad-zamin/Downloads/cnproject/results/E1/rtt50_buf1.0_cubic_run1/capture.pcapng"
+  },
+  "exp": "E1",
+  "condition": "rtt50_buf1.0_cubic",
+  "run": 1,
+  "algos": [
+    "cubic"
+  ],
+  "pair": null,
+  "rtt_ms": 50,
+  "buf_mult": 1.0,
+  "buffer_bytes": 62500,
+  "bdp_bytes": 62500.0,
+  "rate_mbit": 10
+}
